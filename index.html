@@ -1,0 +1,321 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>APEX — Athletic Performance</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--red:#ef303e;--black:#101114;--white:#f5f4f0;--gray:#99999d}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--black);color:var(--white);font-family:'DM Sans',sans-serif;overflow:hidden}
+button{font:inherit;cursor:pointer}
+nav{height:76px;position:absolute;top:0;left:0;width:100%;z-index:10;display:flex;align-items:center;justify-content:space-between;padding:0 6%;border-bottom:1px solid #ffffff25;background:#101114c9}
+.brand{font:900 30px 'Barlow Condensed';letter-spacing:2px}
+.brand span{color:var(--red)}
+.navlinks{display:flex;gap:23px}
+.navlinks button{border:0;background:none;color:#aaa;font-size:10px;font-weight:800;letter-spacing:1px}
+.navlinks button.active,.navlinks button:hover{color:var(--red)}
+.nav-join{background:var(--red);color:white;border:0;padding:13px 20px;font-size:10px;font-weight:900;letter-spacing:1px}
+.deck{height:100vh;position:relative;overflow:hidden}
+.slide{position:absolute;inset:0;padding:110px 7% 90px;overflow-y:auto;visibility:hidden;opacity:0;transform:translateY(25px);transition:.55s ease;display:flex;align-items:center}
+.slide.active{visibility:visible;opacity:1;transform:translateY(0);z-index:2}
+.kicker{font-size:10px;letter-spacing:4px;color:var(--red);font-weight:800;margin-bottom:20px}
+h1,h2,h3{font-family:'Barlow Condensed';text-transform:uppercase;line-height:.88}
+h1{font-size:clamp(75px,12vw,155px);font-weight:900;letter-spacing:-3px}
+h2{font-size:clamp(55px,8vw,100px);font-weight:900}
+h1 span,h2 span{color:var(--red)}
+p{color:var(--gray);font-size:13px;line-height:1.8}
+.action{border:0;background:var(--red);color:white;padding:16px 25px;font-size:10px;font-weight:900;letter-spacing:1.5px}
+.action.dark{background:var(--black)}
+.action.ghost{background:transparent;border:1px solid #777;margin-left:9px}
+.hero{background:linear-gradient(90deg,#101114 3%,#101114e8 42%,#10111420),url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=2000&q=90') center/cover}
+.hero-inner{max-width:800px}
+.hero p{max-width:420px;margin:25px 0 30px}
+.hero-bottom{display:flex;gap:40px;margin-top:55px}
+.hero-bottom strong{font:800 34px 'Barlow Condensed';display:block}
+.hero-bottom small{font-size:9px;color:#aaa;letter-spacing:2px}
+.vertical{position:absolute;right:5%;top:36%;writing-mode:vertical-rl;color:#aaa;font-size:9px;letter-spacing:5px}
+.about{background:var(--white);color:#111}
+.about-layout{display:grid;grid-template-columns:1.1fr .9fr;gap:5%;width:100%;align-items:center}
+.about h2{font-size:clamp(65px,9vw,115px)}
+.about p{color:#666;max-width:450px;margin:25px 0}
+.about-photo{height:490px;position:relative;background:url('https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&fit=crop&w=1000&q=90') center/cover}
+.about-photo:after{content:'01 / THE MINDSET';position:absolute;bottom:0;left:0;background:var(--red);padding:15px 22px;color:white;font-size:10px;font-weight:900;letter-spacing:2px}
+.about .kicker{color:var(--red)}
+.programs{display:block;background:#18191c}
+.program-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:35px}
+.program-head p{max-width:240px}
+.program-grid{display:grid;grid-template-columns:1.2fr .8fr .8fr;gap:15px}
+.program-card{position:relative;height:390px;overflow:hidden;background:#292a2d}
+.program-card img{width:100%;height:100%;object-fit:cover;filter:grayscale(70%);transition:.5s}
+.program-card:hover img{filter:grayscale(0);transform:scale(1.05)}
+.program-card:after{content:'';position:absolute;inset:35% 0 0;background:linear-gradient(transparent,#000e)}
+.program-text{position:absolute;bottom:23px;left:22px;z-index:1}
+.program-text small{color:var(--red);font-size:10px;font-weight:900;letter-spacing:2px}
+.program-text h3{font-size:38px;margin-top:8px}
+.athletes{background:#eee;color:#111;display:block}
+.athlete-layout{display:grid;grid-template-columns:.8fr 1.2fr;gap:5%;align-items:center;height:100%}
+.athlete-copy p{color:#666;margin:25px 0;max-width:350px}
+.athlete-photo{height:480px;position:relative;background:url('https://images.unsplash.com/photo-1534368270820-9de3d8053204?auto=format&fit=crop&w=1100&q=90') center/cover}
+.athlete-photo:after{content:'NO LIMITS. NO EXCUSES.';position:absolute;bottom:25px;left:-25px;background:var(--red);color:white;padding:18px 25px;font:800 27px 'Barlow Condensed'}
+.athlete-count{position:absolute;right:20px;top:20px;color:white;font:900 50px 'Barlow Condensed'}
+.coaches{background:#111214;display:block}
+.coach-top{display:flex;justify-content:space-between;align-items:end;margin-bottom:30px}
+.coach-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.coach-card{position:relative;background:#222;height:380px;overflow:hidden}
+.coach-card img{width:100%;height:100%;object-fit:cover;filter:grayscale(100%);transition:.5s}
+.coach-card:hover img{filter:grayscale(0);transform:scale(1.04)}
+.coach-info{position:absolute;bottom:0;padding:25px;width:100%;background:linear-gradient(transparent,#000e)}
+.coach-info h3{font-size:34px}
+.coach-info p{font-size:10px;color:#ddd;letter-spacing:1px}
+.membership{background:#e9e8e4;color:#111;display:block}
+.member-heading{text-align:center;margin-bottom:35px}
+.member-heading p{color:#666;margin-top:15px}
+.member-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+.member-card{padding:28px;background:white;border:1px solid #ddd}
+.member-card.best{background:#17181b;color:white;border:2px solid var(--red);transform:translateY(-10px)}
+.member-card h3{font-size:32px}
+.member-price{font:900 52px 'Barlow Condensed';color:var(--red);margin:20px 0}
+.member-price small{font:500 11px 'DM Sans';color:#888}
+.member-card p{color:#888}
+.member-card ul{list-style:none;margin:22px 0}
+.member-card li{font-size:11px;padding:10px 0;border-bottom:1px solid #ddd;color:#777}
+.best li{border-color:#444;color:#ccc}
+.contact{background:var(--red);color:white}
+.contact-layout{display:grid;grid-template-columns:1fr .8fr;gap:8%;width:100%;align-items:center}
+.contact .kicker{color:white}
+.contact h2 span{color:#151619}
+.contact p{color:#ffe0e1;margin:20px 0;max-width:400px}
+.contact-form{background:#fff;padding:28px;color:#111}
+.contact-form input,.contact-form select,.contact-form textarea{width:100%;padding:14px;margin:7px 0;background:#f0f0f0;border:1px solid #ddd;font:12px 'DM Sans';color:#111}
+.contact-form textarea{height:85px}
+.contact-form .action{width:100%;margin-top:10px}
+.controls{position:absolute;bottom:20px;left:7%;right:7%;z-index:8;display:flex;align-items:center;gap:15px}
+.control-buttons{display:flex;gap:8px}
+.control-buttons button{height:42px;width:48px;background:transparent;color:white;border:1px solid #666;font-size:20px}
+.control-buttons button:hover{background:var(--red);border-color:var(--red)}
+.progress{height:2px;background:#555;flex:1}
+.progress span{height:100%;display:block;background:var(--red);width:14.28%;transition:.4s}
+.counter{font:800 13px 'Barlow Condensed';letter-spacing:2px;color:#aaa}
+.counter b{color:var(--red)}
+@media(max-width:800px){
+ nav{height:65px;padding:0 5%}.brand{font-size:24px}.navlinks{display:none}
+ .slide{padding:95px 6% 90px}
+ .about-layout,.athlete-layout,.contact-layout{grid-template-columns:1fr;gap:20px}
+ .about-photo{height:230px}.athlete-photo{height:250px}
+ .program-grid{grid-template-columns:1fr 1fr}
+ .program-card{height:220px}.program-card:first-child{grid-column:span 2}
+ .program-text h3{font-size:28px}
+ .coach-grid,.member-grid{grid-template-columns:1fr}
+ .coach-card{height:240px}
+ .member-card.best{transform:none}
+ .programs,.coaches,.membership{overflow-y:auto}
+ .program-head,.coach-top{display:block}.program-head p{margin-top:12px}
+ .member-heading{text-align:left}
+ .vertical{display:none}
+ .hero-bottom{gap:18px}.hero-bottom strong{font-size:27px}
+ .controls{left:5%;right:5%;bottom:12px}
+ .counter{font-size:11px}
+}
+</style>
+</head>
+<body>
+<nav>
+ <div class="brand">APEX<span>.</span></div>
+ <div class="navlinks">
+  <button class="active" data-go="0">HOME</button>
+  <button data-go="1">STORY</button>
+  <button data-go="2">TRAINING</button>
+  <button data-go="3">ATHLETES</button>
+  <button data-go="4">COACHES</button>
+  <button data-go="5">MEMBERSHIP</button>
+ </div>
+ <button class="nav-join" onclick="goTo(6)">START NOW ↗</button>
+</nav>
+
+<main class="deck">
+<section class="slide hero active">
+ <div class="hero-inner">
+  <div class="kicker">APEX ATHLETIC PERFORMANCE / EST. 2014</div>
+  <h1>BUILT<br>TO <span>PERFORM.</span></h1>
+  <p>Ordinary training creates ordinary results. Step into a new standard of strength, speed and athletic performance.</p>
+  <button class="action" onclick="goTo(2)">EXPLORE TRAINING ↗</button>
+  <button class="action ghost" onclick="goTo(6)">CONTACT US</button>
+  <div class="hero-bottom">
+   <div><strong>12+</strong><small>YEARS EXPERIENCE</small></div>
+   <div><strong>30+</strong><small>EXPERT COACHES</small></div>
+   <div><strong>1500+</strong><small>ATHLETES TRAINED</small></div>
+  </div>
+ </div>
+ <div class="vertical">STRENGTH · SPEED · DISCIPLINE · PERFORMANCE</div>
+</section>
+
+<section class="slide about">
+ <div class="about-layout">
+  <div>
+   <div class="kicker">01 — THE APEX MINDSET</div>
+   <h2>WE DON'T<br>CHASE <span>AVERAGE.</span></h2>
+   <p>APEX is a performance-driven training environment built around one belief: your potential is greater than your current limits.</p>
+   <p>Our training approach combines expert guidance, structured programs and a community that pushes you forward.</p>
+   <button class="action" onclick="goTo(2)">DISCOVER OUR METHOD ↗</button>
+  </div>
+  <div class="about-photo"></div>
+ </div>
+</section>
+
+<section class="slide programs">
+ <div class="program-head">
+  <div><div class="kicker">02 — FIND YOUR EDGE</div><h2>TRAIN WITH<br><span>INTENTION.</span></h2></div>
+  <p>Every athlete is different.<br>Every program has a purpose.</p>
+ </div>
+ <div class="program-grid">
+  <article class="program-card">
+   <img src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&fit=crop&w=900&q=85">
+   <div class="program-text"><small>01 / BUILD POWER</small><h3>STRENGTH</h3></div>
+  </article>
+  <article class="program-card">
+   <img src="https://images.unsplash.com/photo-1549719386-74dfcbf7dbed?auto=format&fit=crop&w=800&q=85">
+   <div class="program-text"><small>02 / STAY SHARP</small><h3>BOXING</h3></div>
+  </article>
+  <article class="program-card">
+   <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=800&q=85">
+   <div class="program-text"><small>03 / PUSH LIMITS</small><h3>CONDITIONING</h3></div>
+  </article>
+ </div>
+</section>
+
+<section class="slide athletes">
+ <div class="athlete-layout">
+  <div class="athlete-copy">
+   <div class="kicker">03 — THE PROCESS</div>
+   <h2>RESULTS<br>ARE <span>EARNED.</span></h2>
+   <p>Every session is a step forward. Progress comes from consistency, discipline and the decision to keep going.</p>
+   <p>Train with purpose. Measure your progress. Celebrate the work.</p>
+   <button class="action dark" onclick="goTo(4)">MEET THE COACHES ↗</button>
+  </div>
+  <div class="athlete-photo"><div class="athlete-count">03</div></div>
+ </div>
+</section>
+
+<section class="slide coaches">
+ <div class="coach-top">
+  <div><div class="kicker">04 — PEOPLE WHO PUSH YOU</div><h2>THE <span>TEAM.</span></h2></div>
+  <p>Experience meets energy.<br>Meet your training partners.</p>
+ </div>
+ <div class="coach-grid">
+  <article class="coach-card">
+   <img src="https://images.unsplash.com/photo-1567013127542-490d757e51fc?auto=format&fit=crop&w=700&q=85">
+   <div class="coach-info"><h3>JAMES CARTER</h3><p>STRENGTH COACH</p></div>
+  </article>
+  <article class="coach-card">
+   <img src="https://images.unsplash.com/photo-1594381898411-846e7d193883?auto=format&fit=crop&w=700&q=85">
+   <div class="coach-info"><h3>EMMA WILSON</h3><p>CONDITIONING COACH</p></div>
+  </article>
+  <article class="coach-card">
+   <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=700&q=85">
+   <div class="coach-info"><h3>RYAN MILLER</h3><p>PERFORMANCE COACH</p></div>
+  </article>
+ </div>
+</section>
+
+<section class="slide membership">
+ <div style="width:100%">
+  <div class="member-heading">
+   <div class="kicker">05 — INVEST IN YOURSELF</div>
+   <h2>YOUR LEVEL.<br><span>YOUR CHOICE.</span></h2>
+   <p>Choose your starting point. Sample demo membership prices.</p>
+  </div>
+  <div class="member-grid">
+   <article class="member-card">
+    <h3>STARTER</h3><div class="member-price">₹999 <small>/ MONTH</small></div>
+    <p>Build your foundation.</p>
+    <ul><li>Gym access</li><li>Equipment access</li><li>Basic fitness assessment</li></ul>
+    <button class="action dark" onclick="choosePlan('Starter')">CHOOSE PLAN</button>
+   </article>
+   <article class="member-card best">
+    <h3>PERFORMANCE</h3><div class="member-price">₹1,799 <small>/ MONTH</small></div>
+    <p>Take your training further.</p>
+    <ul><li>All Starter benefits</li><li>Group training sessions</li><li>Progress tracking</li></ul>
+    <button class="action" onclick="choosePlan('Performance')">CHOOSE PLAN</button>
+   </article>
+   <article class="member-card">
+    <h3>ELITE</h3><div class="member-price">₹2,999 <small>/ MONTH</small></div>
+    <p>Personalized training focus.</p>
+    <ul><li>All Performance benefits</li><li>Personal coaching session</li><li>Custom training guidance</li></ul>
+    <button class="action dark" onclick="choosePlan('Elite')">CHOOSE PLAN</button>
+   </article>
+  </div>
+ </div>
+</section>
+
+<section class="slide contact">
+ <div class="contact-layout">
+  <div>
+   <div class="kicker">06 — YOUR NEXT CHAPTER</div>
+   <h2>MAKE YOUR<br>MOVE<span>.</span></h2>
+   <p>Ready to raise your standard? Talk to our team about training, memberships and visiting the facility.</p>
+   <p><b>LOCATION</b><br>Indore, Madhya Pradesh</p>
+   <p><b>HOURS</b><br>Monday – Saturday / 6 AM – 10 PM</p>
+  </div>
+  <form class="contact-form" onsubmit="sendEnquiry(event)">
+   <div class="kicker">START THE CONVERSATION</div>
+   <input id="name" placeholder="Your name" required>
+   <input id="phone" type="tel" placeholder="10-digit mobile number" pattern="[0-9]{10}" maxlength="10" required>
+   <select id="plan"><option value="Not selected">Choose a membership</option><option>Starter</option><option>Performance</option><option>Elite</option></select>
+   <textarea id="goal" placeholder="What are your fitness goals?"></textarea>
+   <button class="action" type="submit">SEND ENQUIRY ↗</button>
+   <p style="font-size:10px;color:#888;margin-top:10px">Demo form. Submitting opens WhatsApp.</p>
+  </form>
+ </div>
+</section>
+</main>
+
+<div class="controls">
+ <div class="control-buttons"><button onclick="move(-1)">←</button></div>
+ <div class="progress"><span id="progress"></span></div>
+ <div class="counter"><b id="current">01</b> / 07</div>
+ <div class="control-buttons"><button onclick="move(1)">→</button></div>
+</div>
+
+<script>
+const slides=[...document.querySelectorAll('.slide')];
+const nav=[...document.querySelectorAll('.navlinks button')];
+let current=0;
+function goTo(n){
+ current=Math.max(0,Math.min(slides.length-1,n));
+ slides.forEach((s,i)=>s.classList.toggle('active',i===current));
+ nav.forEach((b,i)=>b.classList.toggle('active',i===current));
+ document.getElementById('current').textContent=String(current+1).padStart(2,'0');
+ document.getElementById('progress').style.width=((current+1)/slides.length*100)+'%';
+}
+function move(d){goTo(current+d)}
+nav.forEach(b=>b.addEventListener('click',()=>goTo(Number(b.dataset.go))));
+document.addEventListener('keydown',e=>{
+ if(e.key==='ArrowRight')move(1);
+ if(e.key==='ArrowLeft')move(-1);
+});
+let start=0;
+document.querySelector('.deck').addEventListener('touchstart',e=>start=e.changedTouches[0].screenX,{passive:true});
+document.querySelector('.deck').addEventListener('touchend',e=>{
+ let dx=e.changedTouches[0].screenX-start;
+ if(Math.abs(dx)>70)move(dx<0?1:-1);
+});
+function choosePlan(p){
+ document.getElementById('plan').value=p;
+ goTo(6);
+}
+function sendEnquiry(e){
+ e.preventDefault();
+ const n=document.getElementById('name').value.trim();
+ const p=document.getElementById('phone').value.trim();
+ const plan=document.getElementById('plan').value;
+ const goal=document.getElementById('goal').value.trim();
+ const msg=`Hello APEX Performance!%0AName: ${encodeURIComponent(n)}%0APhone: ${encodeURIComponent(p)}%0AMembership: ${encodeURIComponent(plan)}%0AGoal: ${encodeURIComponent(goal)}`;
+ window.open('https://wa.me/917247228374?text='+msg,'_blank');
+}
+goTo(0);
+</script>
+</body>
+</html>
